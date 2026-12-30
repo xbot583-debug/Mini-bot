@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="si">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover"/>
+<meta name="theme-color" content="#020408"/>
+<meta name="referrer" content="no-referrer"/>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' https: data:; frame-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"/>
+<script>if(window.top!==window.self){document.documentElement.style.display='none';try{window.top.location=window.self.location;}catch(_){}}</script>
+<title>DESHAN MD — WhatsApp Bot Deploy</title>
+<meta property="og:title" content="DESHAN MD — WhatsApp Bot Deploy"/>
+<meta property="og:description" content="🤖 WhatsApp bot එකක් තත්පර 30කින් deploy කරගන්න — නොමිලේ."/>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Sinhala:wght@400;600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --bg:#020408;--blue:#0088ff;--cyan:#00d4ff;--violet:#6a3fff;--green:#00e88a;--pink:#ff3d8a;--gold:#ffb800;
+  --text:#ddeeff;--muted:rgba(160,200,255,0.42);
+  --border:rgba(0,140,255,0.12);--border-h:rgba(0,200,255,0.28);
+  --font:'Poppins','Noto Sans Sinhala',sans-serif;
+}
+html{scroll-behavior:smooth;}
+body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);}
+button,input,select{font-family:inherit;color:inherit;}
+::-webkit-scrollbar{width:5px;}
+::-webkit-scrollbar-track{background:#03070f;}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--blue),var(--cyan));border-radius:8px;}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:2px;}
+[hidden]{display:none!important;}
+
+#particleCanvas{position:fixed;inset:0;z-index:0;pointer-events:none;}
+.bg-layer{position:fixed;inset:0;z-index:0;background:radial-gradient(ellipse at 50% 0%,#06152a 0%,var(--bg) 65%);}
+
+/* SPLASH */
+.splash{position:fixed;inset:0;z-index:10000;background:#030609;display:flex;align-items:center;justify-content:center;overflow:hidden;transition:transform .7s cubic-bezier(.65,0,.35,1);}
+.splash.out{transform:translateY(-100%);}
+.splash-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(0,100,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(0,100,255,.07) 1px,transparent 1px);background-size:42px 42px;}
+.splash-content{position:relative;text-align:center;}
+.ring{border-radius:50%;background:conic-gradient(from 0deg,var(--blue),var(--cyan),var(--violet),var(--blue));padding:3px;animation:spinRing 4s linear infinite;}
+.ring-in{width:100%;height:100%;border-radius:50%;background:#030609;display:flex;align-items:center;justify-content:center;overflow:hidden;}
+.splash .ring{width:84px;height:84px;margin:0 auto 20px;}
+.ring-in i{font-size:1.9rem;background:linear-gradient(135deg,var(--blue),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent;}
+@keyframes spinRing{to{transform:rotate(360deg);}}
+.splash-title{font-size:3.4rem;font-weight:900;line-height:1;letter-spacing:-2px;}
+.splash-title .z{background:linear-gradient(135deg,var(--blue),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent;}
+.splash-bar{width:0;height:2px;margin:16px auto;background:linear-gradient(90deg,transparent,var(--blue),var(--cyan),var(--blue),transparent);animation:barIn .8s ease .3s forwards;}
+@keyframes barIn{to{width:200px;}}
+.splash-sub{font-family:'JetBrains Mono',monospace;font-size:.68rem;letter-spacing:4px;color:rgba(0,210,255,.6);text-transform:uppercase;}
+
+/* HEADER */
+.glass-header{position:fixed;top:12px;left:50%;transform:translateX(-50%);width:94%;max-width:1200px;background:rgba(5,12,24,.75);backdrop-filter:blur(28px);-webkit-backdrop-filter:blur(28px);border:1px solid var(--border);border-radius:56px;padding:8px 14px;z-index:1000;display:flex;justify-content:space-between;align-items:center;box-shadow:0 8px 40px rgba(0,0,0,.7);}
+.header-left{display:flex;align-items:center;gap:11px;}
+.hdr-logo-ring{width:40px;height:40px;padding:2px;animation-duration:6s;}
+.hdr-logo-ring .ring-in{background:#040a18;}
+.hdr-logo-ring img{width:100%;height:100%;object-fit:cover;border-radius:50%;}
+.header-brand{font-size:1rem;font-weight:800;letter-spacing:-.3px;}
+.header-brand .b{background:linear-gradient(135deg,var(--blue),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent;}
+.nav-btn{padding:8px 16px;border-radius:40px;border:1px solid var(--border);font-size:.76rem;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:6px;color:rgba(255,255,255,.65);background:rgba(255,255,255,.03);transition:all .25s ease;cursor:pointer;}
+.nav-btn:hover{color:#fff;background:rgba(0,136,255,.08);border-color:var(--border-h);transform:translateY(-2px);}
+
+/* CONTAINER */
+.container{max-width:720px;margin:0 auto;padding:92px 16px 80px;position:relative;z-index:10;opacity:0;transition:opacity .9s ease;}
+.container.visible{opacity:1;}
+
+/* HERO */
+.hero{text-align:center;padding:22px 0 14px;}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(0,80,200,.08);border:1px solid rgba(0,160,255,.18);border-radius:60px;padding:5px 16px 5px 10px;font-size:.72rem;font-weight:600;color:rgba(0,210,255,.85);letter-spacing:.06em;margin-bottom:18px;}
+.pulse{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 10px rgba(0,232,138,.6);animation:dotPulse 1.5s infinite;}
+.pulse.off{background:#ff5470;box-shadow:0 0 10px rgba(255,84,112,.6);animation:none;}
+@keyframes dotPulse{0%,100%{opacity:.4;transform:scale(.8);}50%{opacity:1;transform:scale(1.2);}}
+.hero-title{font-size:2.8rem;font-weight:900;line-height:1.08;letter-spacing:-1.5px;margin-bottom:8px;}
+.hero-title .blue{background:linear-gradient(135deg,var(--blue),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent;}
+.hero-sub{font-size:.9rem;color:var(--muted);max-width:48ch;margin:0 auto 14px;line-height:1.7;}
+.hero-tags{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;}
+.htag{display:flex;align-items:center;gap:7px;font-size:.72rem;color:var(--muted);}
+.htag i{color:var(--cyan);font-size:.68rem;}
+
+/* TABS */
+.tabs{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:10px 0 20px;}
+.tab{padding:9px 16px;border-radius:60px;font-weight:700;font-size:.78rem;cursor:pointer;color:rgba(255,255,255,.6);background:rgba(255,255,255,.04);border:1px solid var(--border);display:inline-flex;align-items:center;gap:7px;transition:all .3s cubic-bezier(.175,.885,.32,1.275);white-space:nowrap;}
+.tab:hover{transform:translateY(-2px);border-color:var(--border-h);}
+.tab[aria-pressed="true"]{color:var(--cyan);border-color:var(--cyan);background:rgba(0,180,255,.12);box-shadow:0 6px 22px rgba(0,180,255,.12);}
+
+.panel{opacity:0;transform:translateY(8px);transition:opacity .4s ease,transform .4s ease;}
+.panel.active{opacity:1;transform:none;}
+
+.glass-card{background:rgba(5,12,24,.55);backdrop-filter:blur(14px);border:1px solid var(--border);border-radius:22px;padding:22px 20px;margin-bottom:16px;position:relative;overflow:hidden;}
+.glass-card::before{content:'';position:absolute;top:0;left:10%;right:10%;height:1px;background:linear-gradient(90deg,transparent,var(--cyan),transparent);}
+.glass-card h2{font-size:1rem;font-weight:800;margin-bottom:14px;display:flex;align-items:center;gap:8px;}
+.glass-card h2 i{color:var(--cyan);}
+
+.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+.feat{background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:16px;padding:14px 6px;text-align:center;font-size:.68rem;font-weight:600;color:var(--muted);}
+.feat i{display:block;font-size:1.2rem;color:var(--cyan);margin-bottom:6px;}
+
+.field{width:100%;background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:16px;padding:14px 16px;font-size:1rem;font-family:'JetBrains Mono',monospace;letter-spacing:.5px;outline:none;transition:border-color .25s,background .25s;}
+.field:focus{border-color:var(--border-h);background:rgba(0,140,255,.05);}
+.field::placeholder{color:rgba(160,200,255,.3);font-family:var(--font);letter-spacing:0;}
+.lbl{display:block;font-family:'JetBrains Mono','Noto Sans Sinhala',monospace;font-size:.66rem;letter-spacing:.08em;color:var(--muted);margin:0 0 8px;}
+
+.main-btn{width:100%;padding:14px;border-radius:60px;font-weight:700;font-size:.9rem;cursor:pointer;border:none;display:inline-flex;align-items:center;gap:8px;justify-content:center;position:relative;overflow:hidden;transition:all .35s cubic-bezier(.175,.885,.32,1.275);margin-top:16px;}
+.main-btn::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.18),transparent);transition:left .5s ease;}
+.main-btn:hover::before{left:100%;}
+.btn-primary{background:linear-gradient(135deg,var(--blue),var(--cyan));color:#001018;box-shadow:0 4px 28px rgba(0,140,255,.22);}
+.btn-primary:hover{transform:translateY(-2px) scale(1.02);box-shadow:0 10px 40px rgba(0,136,255,.38);}
+.btn-primary:disabled{opacity:.55;transform:none;cursor:default;}
+
+.agree{display:flex;gap:10px;align-items:flex-start;margin-top:16px;font-size:.78rem;color:var(--muted);line-height:1.5;}
+.agree input{width:20px;height:20px;flex:none;accent-color:var(--cyan);margin-top:1px;}
+
+#status{font-family:'JetBrains Mono','Noto Sans Sinhala',monospace;font-size:.72rem;letter-spacing:.02em;color:var(--muted);min-height:20px;margin:14px 2px 4px;}
+#status.bad{color:#ff7a95;}
+
+.done{text-align:center;}
+.done .ring{width:72px;height:72px;margin:6px auto 16px;padding:2.5px;}
+.done .ring-in i{font-size:1.7rem;background:linear-gradient(135deg,var(--green),#6effc4);-webkit-background-clip:text;background-clip:text;color:transparent;}
+.recap{margin-top:16px;background:rgba(6,14,24,.6);border:1px solid var(--border);border-radius:18px;padding:4px 18px;text-align:center;}
+.recap div{padding:14px 0;border-bottom:1px solid rgba(255,255,255,.04);}
+.recap div:last-child{border:none;}
+.recap small{display:block;font-family:'JetBrains Mono',monospace;font-size:.6rem;letter-spacing:.12em;color:var(--muted);margin-bottom:4px;}
+.recap b{font-size:1.7rem;font-weight:800;color:var(--cyan);letter-spacing:3px;cursor:pointer;word-break:break-all;}
+.set-note{font-size:.74rem;color:var(--muted);line-height:1.7;margin-top:14px;}
+
+ol.steps{list-style:none;counter-reset:s;margin-top:4px;}
+ol.steps li{counter-increment:s;display:flex;gap:12px;padding:9px 0;font-size:.84rem;color:var(--muted);line-height:1.5;}
+ol.steps li::before{content:counter(s);flex:none;width:26px;height:26px;border-radius:9px;display:grid;place-items:center;background:rgba(0,180,255,.12);color:var(--cyan);font-weight:700;font-size:.78rem;}
+
+.warn-card{border-color:rgba(255,190,60,.25);}
+.warn-card .lbl{color:var(--gold);}
+
+#settingsFrame{width:100%;height:72vh;min-height:520px;border:0;border-radius:18px;display:block;background:#030609;}
+
+/* FOOTER */
+.footer-glass{background:rgba(4,10,20,.55);backdrop-filter:blur(22px);border:1px solid rgba(255,255,255,.04);border-radius:24px;padding:22px 20px;margin-top:30px;text-align:center;position:relative;overflow:hidden;}
+.footer-glass::before{content:'';position:absolute;top:0;left:10%;right:10%;height:1px;background:linear-gradient(90deg,transparent,rgba(0,180,255,.3),transparent);}
+.footer-links{display:flex;justify-content:center;gap:22px;flex-wrap:wrap;margin-bottom:12px;}
+.footer-links a{color:rgba(255,255,255,.38);text-decoration:none;font-size:.73rem;background:none;border:none;cursor:pointer;transition:color .25s;display:inline-flex;align-items:center;gap:6px;}
+.footer-links a:hover{color:var(--cyan);}
+.footer-copy{font-family:'JetBrains Mono',monospace;font-size:.62rem;color:rgba(255,255,255,.18);}
+
+@media(max-width:480px){.hero-title{font-size:2.2rem;}.splash-title{font-size:2.8rem;}.header-brand{font-size:.88rem;}.tabs{gap:5px;}.tab{padding:8px 12px;font-size:.72rem;}.feat-grid{grid-template-columns:repeat(2,1fr);}}
+@media(min-width:900px){.hero-title{font-size:3.6rem;}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;}}
+</style>
+</head>
+<body>
+
+<canvas id="particleCanvas"></canvas>
+<div class="bg-layer"></div>
+
+<!-- SPLASH -->
+<div class="splash" id="splash">
+  <div class="splash-grid"></div>
+  <div class="splash-content">
+    <div class="ring"><div class="ring-in"><i class="fab fa-whatsapp"></i></div></div>
+    <div class="splash-title"><span class="z">DESHAN</span> MD</div>
+    <div class="splash-bar"></div>
+    <div class="splash-sub">🤖 WhatsApp Bot Deploy</div>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header class="glass-header">
+  <div class="header-left">
+    <div class="ring hdr-logo-ring"><div class="ring-in">
+      <img src="https://files.catbox.moe/2aeisf.png" alt="Deshan" onerror="this.remove()"/>
+    </div></div>
+    <span class="header-brand"><span class="b">DESHAN</span> MD</span>
+  </div>
+  <a class="nav-btn" href="https://whatsapp.com/channel/0029Vb913oK6GcGCj5XykV2o" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> Channel</a>
+</header>
+
+<div class="container" id="mainContainer">
+
+  <div class="hero">
+    <span class="hero-badge"><span class="pulse" id="activeDot"></span><span id="activeText">Loading…</span></span>
+    <h1 class="hero-title">Deploy <span class="blue">DESHAN MD</span><br>WhatsApp Bot</h1>
+    <p class="hero-sub">තත්පර 30කින් ඔයාගේ WhatsApp එක connect කරලා, free bot එකක් ගන්න.</p>
+    <div class="hero-tags">
+      <span class="htag"><i class="fas fa-bolt"></i> Free &amp; instant</span>
+      <span class="htag"><i class="fas fa-shield-halved"></i> Secure pairing</span>
+      <span class="htag"><i class="fas fa-gear"></i> Full settings panel</span>
+    </div>
+  </div>
+
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" data-go="home" aria-pressed="true"><i class="fas fa-house"></i> Home</button>
+    <button class="tab" role="tab" data-go="pair" aria-pressed="false"><i class="fas fa-link"></i> Pair</button>
+    <button class="tab" role="tab" data-go="settings" aria-pressed="false"><i class="fas fa-gear"></i> Settings</button>
+  </div>
+
+  <!-- HOME -->
+  <section class="panel active" id="panel-home">
+    <div class="glass-card">
+      <h2><i class="fas fa-layer-group"></i> Bot Features</h2>
+      <div class="feat-grid">
+        <div class="feat"><i class="fas fa-robot"></i>AI Chat</div>
+        <div class="feat"><i class="fas fa-icons"></i>Sticker Maker</div>
+        <div class="feat"><i class="fab fa-youtube"></i>YouTube DL</div>
+        <div class="feat"><i class="fas fa-users"></i>Group Tools</div>
+        <div class="feat"><i class="fas fa-trash-can"></i>Anti-Delete</div>
+        <div class="feat"><i class="fas fa-eye"></i>Status View</div>
+        <div class="feat"><i class="fas fa-phone"></i>Call System</div>
+        <div class="feat"><i class="fas fa-headphones"></i>8D Audio</div>
+        <div class="feat"><i class="fas fa-shield"></i>Anti-Bug</div>
+      </div>
+    </div>
+    <div class="glass-card" style="text-align:center">
+      <h2 style="justify-content:center"><i class="fab fa-whatsapp"></i> Community එකට එන්න</h2>
+      <p class="hero-sub" style="margin-bottom:16px">Updates, support සහ අලුත් features</p>
+      <a class="main-btn btn-primary" style="text-decoration:none" href="https://whatsapp.com/channel/0029Vb913oK6GcGCj5XykV2o" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> Follow Channel</a>
+      <a class="main-btn" style="text-decoration:none;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);color:#fff" href="https://chat.whatsapp.com/IV1fDhmkwxCFu3kqmfeaL9?s=cl&amp;p=a&amp;iam=2" target="_blank" rel="noopener"><i class="fas fa-users"></i> Join Group</a>
+    </div>
+  </section>
+
+  <!-- PAIR -->
+  <section class="panel" id="panel-pair" hidden>
+    <div class="glass-card">
+      <h2><i class="fas fa-link"></i> Pair Code</h2>
+      <label class="lbl" for="number">WHATSAPP NUMBER (country code එක්ක)</label>
+      <input type="text" id="number" class="field" inputmode="numeric" placeholder="94771234567" style="font-weight:600;letter-spacing:1px"/>
+      <label class="agree"><input type="checkbox" id="agree"/><span>I understand this links a secondary WhatsApp number and accept the Terms of Service.</span></label>
+      <button class="main-btn btn-primary" id="submit" disabled><i class="fas fa-key"></i> Get Pairing Code</button>
+      <div id="status" aria-live="polite"></div>
+      <div id="result"></div>
+    </div>
+    <div class="glass-card">
+      <h2><i class="fas fa-list-check"></i> Connect කරන විදිය</h2>
+      <ol class="steps">
+        <li>Number එක දාන්න — country code එක්ක, + හෝ ඉඩ නැතුව.</li>
+        <li>Pair code එක generate කරලා, tap කරලා copy කරන්න.</li>
+        <li>WhatsApp → Linked Devices → Link a Device → Link with phone number.</li>
+        <li>Code එක type කරන්න — bot එක connect වෙනවා.</li>
+      </ol>
+    </div>
+    <div class="glass-card warn-card">
+      <span class="lbl"><i class="fas fa-triangle-exclamation"></i> IMPORTANT</span>
+      <p class="hero-sub" style="margin:0;max-width:none;text-align:left">Secondary WhatsApp number එකක් විතරක් පාවිච්චි කරන්න. Bot එක run කරන server එක online තියෙන්න ඕන, එහෙමනම් විතරයි bot එක වැඩ කරන්නේ.</p>
+    </div>
+  </section>
+
+  <!-- SETTINGS -->
+  <section class="panel" id="panel-settings" hidden>
+    <div class="glass-card" style="padding:12px">
+      <iframe id="settingsFrame" title="Settings panel" data-src="/settings"></iframe>
+    </div>
+  </section>
+
+  <footer class="footer-glass">
+    <div class="footer-links">
+      <a href="https://wa.me/94726449894" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> Contact Admin</a>
+      <a href="https://whatsapp.com/channel/0029Vb913oK6GcGCj5XykV2o" target="_blank" rel="noopener"><i class="fas fa-bullhorn"></i> Channel</a>
+      <a href="https://chat.whatsapp.com/IV1fDhmkwxCFu3kqmfeaL9?s=cl&amp;p=a&amp;iam=2" target="_blank" rel="noopener"><i class="fas fa-users"></i> Group</a>
+    </div>
+    <div class="footer-copy">© 2026 DESHAN MD · Powered by DESHAN TECH OFC</div>
+  </footer>
+
+</div><!-- /container -->
+
+<script>
+const $ = id => document.getElementById(id);
+const API_BASE = location.protocol.startsWith('http') ? location.origin + '/code' : '';
+
+// ── SPLASH ──
+(function(){
+  const splash = $('splash'), box = $('mainContainer');
+  const seen = sessionStorage.getItem('splashSeen');
+  const delay = seen ? 0 : 1500;
+  if(seen){ splash.style.display = 'none'; }
+  setTimeout(() => { splash.classList.add('out'); box.classList.add('visible'); sessionStorage.setItem('splashSeen','1'); }, delay);
+  setTimeout(() => splash.remove(), delay + 800);
+})();
+
+// ── PARTICLES ──
+(function(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const c = $('particleCanvas'), x = c.getContext('2d');
+  let W, H, dots = [];
+  function size(){ W = c.width = innerWidth; H = c.height = innerHeight; }
+  size(); addEventListener('resize', size);
+  for(let i = 0; i < 38; i++) dots.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*1.5+.4,vx:(Math.random()-.5)*.18,vy:(Math.random()-.5)*.18,a:Math.random()*.4+.1});
+  (function tick(){
+    x.clearRect(0,0,W,H);
+    dots.forEach(d=>{
+      d.x+=d.vx; d.y+=d.vy;
+      if(d.x<0)d.x=W; if(d.x>W)d.x=0; if(d.y<0)d.y=H; if(d.y>H)d.y=0;
+      x.beginPath(); x.arc(d.x,d.y,d.r,0,6.283); x.fillStyle=`rgba(0,190,255,${d.a})`; x.fill();
+    });
+    requestAnimationFrame(tick);
+  })();
+})();
+
+// ── ACTIVE BOTS COUNT ──
+(async function(){
+  if(!API_BASE) return;
+  try{
+    const r = await fetch(`${API_BASE}/active`);
+    const d = await r.json();
+    const n = Number(d.count ?? d.active ?? d);
+    $('activeDot').className = n > 0 ? 'pulse' : 'pulse off';
+    $('activeText').textContent = Number.isFinite(n) ? `${n} bot${n===1?'':'s'} online now` : 'Live · Free · No account needed';
+  }catch(_){ $('activeText').textContent = 'Live · Free · No account needed'; }
+})();
+
+// ── TABS ──
+function showTab(name){
+  ['home','pair','settings'].forEach(t=>{
+    $('panel-'+t).hidden = t !== name;
+    $('panel-'+t).classList.toggle('active', t === name);
+  });
+  document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-pressed', b.dataset.go === name));
+  const frame = $('settingsFrame');
+  if(name === 'settings' && !frame.src) frame.src = frame.dataset.src;
+  history.replaceState(null,'','#'+name);
+  scrollTo(0,0);
+}
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.go)));
+
+// ── PAIR ──
+const numEl = $('number'), agreeEl = $('agree'), submitBtn = $('submit'), statusEl = $('status'), resultEl = $('result');
+agreeEl.addEventListener('change', () => submitBtn.disabled = !agreeEl.checked);
+function say(t, bad){ statusEl.textContent = t; statusEl.className = bad ? 'bad' : ''; }
+
+async function copyCode(code){
+  try{ await navigator.clipboard.writeText(code); say('✅ Copied — WhatsApp එකේ paste කරන්න'); }catch(_){ say('Code එක select කරලා copy කරන්න'); }
+}
+
+submitBtn.addEventListener('click', async () => {
+  const raw = numEl.value.replace(/[^0-9]/g, '');
+  if(!raw) return say('Country code එක්ක number එක දාන්න.', true);
+  if(raw.length < 10) return say('Number කෙටි වැඩියි — country code එක්ක දාන්න (94771234567).', true);
+  say('⏳ Pairing code එක generate වෙනවා...');
+  submitBtn.disabled = true;
+  resultEl.innerHTML = '';
+  try{
+    const r = await fetch(`${API_BASE}?number=${raw}`);
+    const d = await r.json();
+    const code = String(d.code || 'UNAVAILABLE').replace(/[^A-Za-z0-9-]/g, '');
+    say('');
+    resultEl.innerHTML = `<div class="recap"><div><small>YOUR PAIRING CODE — TAP TO COPY</small><b id="codeVal">${code}</b></div></div>
+      <p class="set-note">WhatsApp → Settings → Linked Devices → Link a Device → Link with phone number → මේ code එක දාන්න.</p>`;
+    $('codeVal').addEventListener('click', () => copyCode(code));
+  }catch(_){ say('❌ Connection failed. ආයෙත් try කරන්න.', true); }
+  submitBtn.disabled = false;
+});
+numEl.addEventListener('keydown', e => { if(e.key === 'Enter' && !submitBtn.disabled) submitBtn.click(); });
+
+const startTab = location.hash.slice(1);
+if(['home','pair','settings'].includes(startTab)) showTab(startTab);
+</script>
+</body>
+</html>
